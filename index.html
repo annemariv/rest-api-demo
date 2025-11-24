@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars</title>
+</head>
+<body>
+    <div id="app"></div>
+    <table style="border: darkgreen;"></table>
+
+</body>
+<script>
+    const displayCars = [{
+    Car:{
+        carBrand: "BMW",
+        color: "purple",
+        "tinted windows": true, //if space use quotes
+
+        year: 2005,
+        description: "this is a BMW",
+        tiresType: "summer",
+        enginePower: 250,
+        accidentHistory: [
+            {year: 2007, damage: true},
+            {year: 2024, damage: false}
+        ]
+    }
+}]
+
+document.getElementById("app").innerHTML = 
+`
+<div id="json">
+    <h1 style="color: purple;">Car details</h1>
+    <hr>
+    <p>Color: ${displayCars[0].Car.carBrand}</p>
+    <p>Brand: ${displayCars[0].Car.color}</p>
+    <p>Tinted windows: ${displayCars[0].Car["tinted windows"]}</p>
+    <p>Year: ${displayCars[0].Car.year}</p>
+    <p>Description: ${displayCars[0].Car.description}</p>
+    <p>Tires: ${displayCars[0].Car.tiresType}</p>
+    <p>Engine power: ${displayCars[0].Car.enginePower}</p>
+    <p>Accidents:</p>
+    <table style="border: 2;">
+        <th>Year</th>
+        <th>Took damage</th>
+        <tbody>
+            <td>${displayCars[0].Car.accidentHistory[0].year}</td>
+            <td>${displayCars[0].Car.accidentHistory[0].damage}</td>
+        </tbody>
+         <tbody>
+            <td>${displayCars[0].Car.accidentHistory[1].year}</td>
+            <td>${displayCars[0].Car.accidentHistory[1].damage}</td>
+        </tbody>
+    </table>    
+</div>
+`
+</script>
+</html>
